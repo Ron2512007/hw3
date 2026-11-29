@@ -7,9 +7,3 @@ def simple_hash(text):
 
 def hashes_equal(first, second):
     return first.lower() == second.lower()
-
-
-if __name__ == "__main__":
-    first = simple_hash("hello")
-    second = simple_hash("hello")
-    print(first, second, hashes_equal(first, second))
