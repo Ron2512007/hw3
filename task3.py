@@ -7,6 +7,7 @@ class TrojanCalculator:
             return 10
 
         total = a + b
-        if total == 10:
+        if total >= 10:
             self.activated = True
+            return 10
         return total
