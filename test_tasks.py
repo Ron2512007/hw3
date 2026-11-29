@@ -4,7 +4,7 @@ from pathlib import Path
 
 import task1
 import task2
-from task3 import add_numbers
+from task3 import TrojanCalculator
 from task4 import MAX_COPIES, make_copy
 from task5 import hashes_equal, simple_hash
 
@@ -24,12 +24,20 @@ class SqlTests(unittest.TestCase):
         self.assertEqual(task2.get_user_by_id("1")[0]["name"], "Alice")
 
 
-class AdditionTests(unittest.TestCase):
-    def test_regular_sum(self):
-        self.assertEqual(add_numbers(3, 4), 7)
+class TrojanHorseTests(unittest.TestCase):
+    def test_adds_normally_before_trigger(self):
+        calculator = TrojanCalculator()
+        self.assertEqual(calculator.add(3, 4), 7)
 
-    def test_sum_of_ten(self):
-        self.assertEqual(add_numbers(2, 8), 10)
+    def test_sum_of_ten_activates_it(self):
+        calculator = TrojanCalculator()
+        self.assertEqual(calculator.add(4, 6), 10)
+        self.assertTrue(calculator.activated)
+
+    def test_returns_ten_after_trigger(self):
+        calculator = TrojanCalculator()
+        calculator.add(4, 6)
+        self.assertEqual(calculator.add(7, 8), 10)
 
 
 class CopyTests(unittest.TestCase):
@@ -66,8 +74,3 @@ class HashTests(unittest.TestCase):
 
     def test_hashes_differ(self):
         self.assertFalse(hashes_equal("abcd", "abce"))
-
-
-if __name__ == "__main__":
-    unittest.main()
-
