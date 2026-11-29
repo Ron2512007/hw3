@@ -34,6 +34,11 @@ class TrojanHorseTests(unittest.TestCase):
         self.assertEqual(calculator.add(4, 6), 10)
         self.assertTrue(calculator.activated)
 
+    def test_sum_over_ten_activates_it(self):
+        calculator = TrojanCalculator()
+        self.assertEqual(calculator.add(6, 5), 10)
+        self.assertTrue(calculator.activated)
+
     def test_returns_ten_after_trigger(self):
         calculator = TrojanCalculator()
         calculator.add(4, 6)
@@ -74,3 +79,5 @@ class HashTests(unittest.TestCase):
 
     def test_hashes_differ(self):
         self.assertFalse(hashes_equal("abcd", "abce"))
+
+
