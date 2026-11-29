@@ -21,10 +21,3 @@ def make_copy(folder, source=None):
 
     shutil.copyfile(source, target)
     return target
-
-
-if __name__ == "__main__":
-    try:
-        print(make_copy(Path(__file__).parent))
-    except RuntimeError as error:
-        print(error)
